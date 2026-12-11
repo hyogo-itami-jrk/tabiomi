@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tabiomi｜旅侍の一言おみくじ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- サイトタイトル -->
+    <header class="site-header">
+      <div class="site-title">＝tabiomi＝</div>
+      <div class="site-subtitle">旅侍の一言おみくじ</div>
+    </header>
+
+    <!-- おみくじ画像 -->
+     <main class="omikuji-area">
+       <img id="omikujiImage" class="omikuji-image" alt="今日のおみくじ">
+
+       <div id="dateDisplay" class="date-display"></div>
+     </main>
+
+     <div id="countdownDisplay" class="countdown-display"></div>
+
+    <div id="errorMessage" class="error-message"></div>
+
+    <!-- 注意書き -->
+    <footer class="site-footer">
+      掲載しているおみくじ画像は、利用条件を確認したうえでフリー素材を使用しています。<br>
+      本サイトは、素材の配布者および各配信サイトとは一切関係ありません。
+    </footer>
+
+  </div>
+
+  <script>
+    // おみくじ画像20枚
+    const omikujiImages = [
+      "daikichi1.png",
+      "daikichi2.png",
+      "daikichi3.png",
+      "daikichi4.png",
+      "daikichi5.png",
+
+      "chu-kichi1.png",
+      "chu-kichi2.png",
+      "chu-kichi3.png",
+      "chu-kichi4.png",
+
+      "kichi1.png",
+      "kichi2.png",
+      "kichi3.png",
+      "kichi4.png",
+      "kichi5.png",
+      "kichi6.png",
+      "kichi7.png",
+      "kichi8.png",
+      "kichi9.png",
+
+      "kyo-1.png",
+      "kyo-2.png"
+    ];
+
+    const imageElement = document.getElementById("omikujiImage");
+    const dateElement = document.getElementById("dateDisplay");
+    const countdownElement = document.getElementById("countdownDisplay");
+    const errorElement = document.getElementById("errorMessage");
+
+    // 日本時間の日付を取得
+    function getJapanDate() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+
+      const result = {};
+      parts.forEach(part => {
+        result[part.type] = part.value;
+      });
+
+      return {
+        year: Number(result.year),
+        month: Number(result.month),
+        day: Number(result.day)
+      };
+    }
+
+    // 毎日同じ画像になるように選択
+    function getTodayImage() {
+      const today = getJapanDate();
+
+      const dateNumber = Math.floor(
+        Date.UTC(today.year, today.month - 1, today.day) / 86400000
+      );
+
+      // 日付をもとに画像番号を決定
+      let seed = dateNumber * 9301 + 49297;
+      seed = (seed * 233280) % 2147483647;
+
+      const index = Math.floor(
+        (seed / 2147483647) * omikujiImages.length
+      );
+
+      return omikujiImages[index];
+    }
+
+    // 日付表示
+    function updateDate() {
+      const today = getJapanDate();
+
+      dateElement.textContent =
+        today.year + "年" +
+        today.month + "月" +
+        today.day + "日";
+    }
+
+    
+  // イベント開催日までのカウントダウン
+  function updateCountdown() {
+
+    // イベント開催日：2027年4月10日
+    // 日本時間の午前0時を設定
+    const eventDate = new Date("2027-04-09T15:00:00Z");
+
+    const now = new Date();
+    const remaining = eventDate - now;
+
+    if (remaining <= 0) {
+      countdownElement.textContent = "「EFM2027、春」開催日です！";
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    countdownElement.textContent =
+      "「EFM2027、春」開催まで あと " +
+      days + "日 ";
+  }
+
+    // 画像を表示
+    function showOmikuji() {
+      const fileName = getTodayImage();
+      imageElement.src = "images/" + fileName;
+    }
+
+    imageElement.onerror = function() {
+      errorElement.textContent =
+        "画像が読み込めません。imagesフォルダと画像ファイル名を確認してください。";
+    };
+
+    imageElement.onload = function() {
+      errorElement.textContent = "";
+    };
+
+    // 初期表示
+    updateDate();
+    showOmikuji();
+    updateCountdown();
+
+    // 1秒ごとにカウントダウン更新
+    setInterval(updateCountdown, 1000);
+
+    // 日付が変わったら表示を更新
+    setInterval(function() {
+      updateDate();
+      showOmikuji();
+    }, 60000);
+  </script>
+
+</body>
+</html>

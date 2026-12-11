@@ -1,0 +1,137 @@
+
+/* 全体の基本設定 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fff5e6;
+  color: #333333;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+
+/* ページ全体 */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 12px;
+}
+
+/* 上部タイトル */
+.site-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.site-title {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #222222;
+  -webkit-text-stroke: 1px white;
+  paint-order: stroke fill;
+  text-shadow: 1px 1px 2px white;
+  line-height: 1.3;
+}
+
+.site-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: #665f56;
+  margin-top: 2px;
+}
+
+/* おみくじ画像の表示エリア */
+.omikuji-area {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.omikuji-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 日付 */
+.date-display {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  left: auto;
+  width: auto;
+  text-align: right;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow:
+    2px 2px 3px #333,
+    -1px -1px 2px #333;
+}
+
+
+/* 画像の真下のカウントダウン */
+.countdown-display {
+  position: static;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  color: #66523d;
+  font-size: 30px;
+  font-weight: 500;
+  text-shadow: none;
+  padding: 14px 5px;
+  margin: 0 auto;
+}
+
+/* 画像読み込みエラー */
+.error-message {
+  color: #a33;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 最下部の注意書き */
+.site-footer {
+  width: 100%;
+  max-width: 600px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #766e63;
+  text-align: center;
+  padding: 16px 10px;
+  margin-top: auto;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+  .site-title {
+    font-size: 26px;
+  }
+
+  .site-subtitle {
+    font-size: 13px;
+  }
+
+  
+  .date-display {
+    top: 10px;
+    right: 10px;
+    left: auto;
+    width: auto;
+    text-align: right;
+    font-size: 16px;
+  }
+
+  .countdown-display {
+    font-size: 12px;
+  }
+}
