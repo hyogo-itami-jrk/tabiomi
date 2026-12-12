@@ -1,155 +1,9 @@
 
-/* 全体の基本設定 */
-* {
-  box-sizing: border-box;
-}
+/* ==========================
+   コウノトリの案内画面
+   ========================== */
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #fff5e6;
-  color: #333333;
-  font-family: "Yu Gothic", "Meiryo", sans-serif;
-}
-
-/* ページ全体 */
-.page {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 15px 12px;
-}
-
-/* 上部タイトル */
-.site-header {
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.site-title {
-  font-family: "Yu Gothic", "Meiryo", sans-serif;
-  font-size: 30px;
-  font-weight: 700;
-  color: #222222;
-  -webkit-text-stroke: 1px white;
-  paint-order: stroke fill;
-  text-shadow: 1px 1px 2px white;
-  line-height: 1.3;
-}
-
-.site-subtitle {
-  font-size: 14px;
-  font-weight: 400;
-  color: #665f56;
-  margin-top: 2px;
-}
-
-/* おみくじ画像の表示エリア */
-.omikuji-area {
-  position: relative;
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.omikuji-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-/* 日付 */
-.date-display {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  left: auto;
-  width: auto;
-  text-align: right;
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
-  text-shadow:
-    2px 2px 3px #333,
-    -1px -1px 2px #333;
-}
-
-
-/* 画像の真下のカウントダウン */
-.countdown-display {
-  position: static;
-  width: 100%;
-  max-width: 600px;
-  text-align: center;
-  color: #66523d;
-  font-size: 30px;
-  font-weight: 500;
-  text-shadow: none;
-  padding: 14px 5px;
-  margin: 0 auto;
-}
-
-/* 画像読み込みエラー */
-.error-message {
-  color: #a33;
-  text-align: center;
-  padding: 20px;
-}
-
-/* 最下部の注意書き */
-.site-footer {
-  width: 100%;
-  max-width: 600px;
-  font-size: 10px;
-  line-height: 1.7;
-  color: #766e63;
-  text-align: center;
-  padding: 16px 10px;
-  margin-top: auto;
-}
-
-/* スマートフォン対応 */
-@media (max-width: 480px) {
-  .site-title {
-    font-size: 26px;
-  }
-
-  .site-subtitle {
-    font-size: 13px;
-  }
-
-  
-  .date-display {
-    top: 5px;
-    right: 10px;
-    left: auto;
-    width: auto;
-    text-align: right;
-    font-size: 16px;
-  }
-
-  .countdown-display {
-    font-size: 12px;
-  }
-
-/* イベントカウントダウン */
-.countdown-display {
-  display: inline-block;
-  margin: 12px auto 18px;
-  padding: 10px 18px;
-
-  color: #ffffff;
-  background: #a65e35;
-
-  border-radius: 25px;
-  font-size: 17px;
-  font-weight: bold;
-  text-align: center;
-  line-height: 1.5;
-}
+/* 画面全体を覆う案内画面 */
 .intro-overlay {
   position: fixed;
   inset: 0;
@@ -162,5 +16,100 @@ body {
   background: rgba(250, 245, 232, 0.82);
 
   cursor: pointer;
-}  
+}
+
+/* キャラクターと文字 */
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  padding: 20px;
+}
+
+/* コウノトリの画像 */
+.character-image {
+  display: block;
+  width: 200px;
+  max-width: 65vw;
+  height: auto;
+  object-fit: contain;
+}
+
+/* コウノトリの動き */
+.character-image.character-animation {
+  animation: characterMove 0.5s ease-in-out 3;
+}
+
+@keyframes characterMove {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* タップしてね！ */
+.tap-message {
+  margin-top: 18px;
+  padding: 12px 22px;
+
+  color: #70452d;
+  background: rgba(255, 255, 255, 0.95);
+
+  border: 2px solid #c99b65;
+  border-radius: 30px;
+
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* 動きが終わったら文字を表示 */
+.tap-message.message-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+
+  .site-title {
+    font-size: 26px;
+  }
+
+  .site-subtitle {
+    font-size: 13px;
+  }
+
+  .date-display {
+    top: 5px;
+    right: 10px;
+    left: auto;
+    width: auto;
+    text-align: right;
+    font-size: 16px;
+  }
+
+  .countdown-display {
+    font-size: 17px;
+  }
+
+  .character-image {
+    width: 180px;
+  }
+
+  .tap-message {
+    font-size: 17px;
+    padding: 10px 18px;
+  }
 }
