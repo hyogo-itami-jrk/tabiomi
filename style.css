@@ -59,17 +59,30 @@ body {
 /* ==========================
    カウントダウン
    ========================== */
+.countdown-area {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.countdown-title {
+  margin-bottom: 8px;
+  color: #70452d;
+  font-size: 17px;
+  font-weight: bold;
+}
+
 .countdown-display {
   display: inline-block;
-  margin-top: 16px;
-  padding: 9px 20px;
+  min-width: 170px;
+  padding: 8px 24px;
   border-radius: 30px;
   background-color: #8b6748;
   color: #fffaf0;
-  font-size: 22px;
   font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 34px;
   font-weight: bold;
   text-align: center;
+  letter-spacing: 2px;
 }
 
 
@@ -237,10 +250,14 @@ body {
     font-size: 15px;
   }
 
-  .countdown-display {
-    font-size: 16px;
-    padding: 8px 14px;
-  }
+.countdown-title {
+  font-size: 15px;
+}
+
+.countdown-display {
+  font-size: 30px;
+  padding: 8px 22px;
+}
 
   .omikuji-area {
     width: 100%;
