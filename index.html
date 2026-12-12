@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -19,14 +18,12 @@
     </header>
 
     <!-- おみくじ画像 -->
-     <main class="omikuji-area">
-       <img id="omikujiImage" class="omikuji-image" alt="今日のおみくじ">
+    <main class="omikuji-area">
+      <img id="omikujiImage" class="omikuji-image" alt="今日のおみくじ">
+      <div id="dateDisplay" class="date-display"></div>
+    </main>
 
-       <div id="dateDisplay" class="date-display"></div>
-     </main>
-
-     <div id="countdownDisplay" class="countdown-display"></div>
-
+    <div id="countdownDisplay" class="countdown-display"></div>
     <div id="errorMessage" class="error-message"></div>
 
     <!-- 注意書き -->
@@ -35,6 +32,24 @@
       本サイトは、素材の配布者および各配信サイトとは一切関係ありません。
     </footer>
 
+  </div>
+
+  <!-- キャラクターの最初の案内画面 -->
+  <div id="introOverlay" class="intro-overlay">
+    <div class="intro-content">
+
+      <img
+        id="characterImage"
+        class="character-image"
+        src=""
+        alt="案内役のコウノトリ"
+      >
+
+      <div id="tapMessage" class="tap-message">
+        おみくじを引くよ、タップしてね！
+      </div>
+
+    </div>
   </div>
 
   <script>
@@ -70,6 +85,11 @@
     const countdownElement = document.getElementById("countdownDisplay");
     const errorElement = document.getElementById("errorMessage");
 
+    // キャラクター画面の部品
+    const introOverlay = document.getElementById("introOverlay");
+    const characterImage = document.getElementById("characterImage");
+    const tapMessage = document.getElementById("tapMessage");
+
     // 日本時間の日付を取得
     function getJapanDate() {
       const parts = new Intl.DateTimeFormat("en-CA", {
@@ -91,36 +111,34 @@
       };
     }
 
-  
-// 利用者ごとに、今日のおみくじを保存する
-function getTodayImage() {
-  const today = getJapanDate();
+    // 日付を保存用の文字にする
+    function getTodayKey() {
+      const today = getJapanDate();
 
-  const todayKey =
-    today.year + "-" +
-    String(today.month).padStart(2, "0") + "-" +
-    String(today.day).padStart(2, "0");
+      return today.year + "-" +
+        String(today.month).padStart(2, "0") + "-" +
+        String(today.day).padStart(2, "0");
+    }
 
-  // このブラウザに保存されている結果を確認
-  const savedDate = localStorage.getItem("omikujiDate");
-  const savedImage = localStorage.getItem("omikujiImage");
+    // 利用者ごとに、今日のおみくじを保存する
+    function getTodayImage() {
+      const todayKey = getTodayKey();
 
-  // 今日の結果が保存されていれば、そのまま使う
-  if (savedDate === todayKey && omikujiImages.includes(savedImage)) {
-    return savedImage;
-  }
+      const savedDate = localStorage.getItem("omikujiDate");
+      const savedImage = localStorage.getItem("omikujiImage");
 
-  // 初めて訪問した日、または日付が変わったら新しく引く
-  const index = Math.floor(Math.random() * omikujiImages.length);
-  const newImage = omikujiImages[index];
+      if (savedDate === todayKey && omikujiImages.includes(savedImage)) {
+        return savedImage;
+      }
 
-  // 今日の結果を保存
-  localStorage.setItem("omikujiDate", todayKey);
-  localStorage.setItem("omikujiImage", newImage);
+      const index = Math.floor(Math.random() * omikujiImages.length);
+      const newImage = omikujiImages[index];
 
-  return newImage;
-}
+      localStorage.setItem("omikujiDate", todayKey);
+      localStorage.setItem("omikujiImage", newImage);
 
+      return newImage;
+    }
 
     // 日付表示
     function updateDate() {
@@ -132,37 +150,103 @@ function getTodayImage() {
         today.day + "日";
     }
 
-    
-  // イベント開催日までのカウントダウン
-  function updateCountdown() {
+    // イベント開催日までのカウントダウン
+    function updateCountdown() {
+      // イベント開催日：2027年4月10日
+      // 日本時間の午前0時
+      const eventDate = new Date("2027-04-09T15:00:00Z");
 
-    // イベント開催日：2027年4月10日
-    // 日本時間の午前0時を設定
-    const eventDate = new Date("2027-04-09T15:00:00Z");
+      const now = new Date();
+      const remaining = eventDate - now;
 
-    const now = new Date();
-    const remaining = eventDate - now;
+      if (remaining <= 0) {
+        countdownElement.textContent = "「EFM2027、春」開催日です！";
+        return;
+      }
 
-    if (remaining <= 0) {
-      countdownElement.textContent = "「EFM2027、春」開催日です！";
-      return;
+      const days = Math.floor(remaining / 86400000);
+
+      countdownElement.textContent =
+        "「EFM2027、春」開催まで あと " +
+        days + "日 ";
     }
 
-    const days = Math.floor(remaining / 86400000);
-    const hours = Math.floor((remaining % 86400000) / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    countdownElement.textContent =
-      "「EFM2027、春」開催まで あと " +
-      days + "日 ";
-  }
-
-    // 画像を表示
+    // 今日のおみくじを表示
     function showOmikuji() {
       const fileName = getTodayImage();
       imageElement.src = "images/" + fileName;
     }
+
+    // 今日のキャラクター案内を表示するか確認
+    let introActiveDate = "";
+
+    function updateIntroForToday() {
+      const today = getJapanDate();
+      const todayKey = getTodayKey();
+
+      const shownDate = localStorage.getItem("introShownDate");
+
+      // 今日すでにタップしていれば案内を表示しない
+      if (shownDate === todayKey) {
+        introOverlay.style.display = "none";
+        introActiveDate = todayKey;
+        return;
+      }
+
+      // すでに今日の案内を表示中なら、そのままにする
+      if (introActiveDate === todayKey) {
+        return;
+      }
+
+      introActiveDate = todayKey;
+
+      // 1月1日～3日はお正月用の画像
+      if (today.month === 1 && today.day <= 3) {
+        characterImage.src = "characters/character_newyear.png";
+      } else {
+        characterImage.src = "characters/character.png";
+      }
+
+      // 案内画面を表示
+      introOverlay.style.display = "flex";
+
+      // 動きと案内文を最初の状態に戻す
+      characterImage.classList.remove("character-animation");
+      tapMessage.classList.remove("message-visible");
+
+      // アニメーションを最初から再生
+      void characterImage.offsetWidth;
+      characterImage.classList.add("character-animation");
+    }
+
+    // キャラクターの動きが終わったら案内文を表示
+    characterImage.addEventListener("animationend", function() {
+      tapMessage.classList.add("message-visible");
+    });
+
+    // タップしたらおみくじ画面へ
+    function closeIntro() {
+      if (introOverlay.style.display === "none") {
+        return;
+      }
+
+      // 今日案内を見たことを保存
+      localStorage.setItem("introShownDate", getTodayKey());
+
+      // キャラクター画面を閉じる
+      introOverlay.style.display = "none";
+    }
+
+    // 画面のどこをタップしても閉じる
+    introOverlay.addEventListener("click", closeIntro);
+
+    // キーボードでも閉じられるようにする
+    introOverlay.addEventListener("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        closeIntro();
+      }
+    });
 
     imageElement.onerror = function() {
       errorElement.textContent =
@@ -173,19 +257,22 @@ function getTodayImage() {
       errorElement.textContent = "";
     };
 
-    // 初期表示
+    // 最初の表示
     updateDate();
     showOmikuji();
     updateCountdown();
+    updateIntroForToday();
 
     // 1秒ごとにカウントダウン更新
     setInterval(updateCountdown, 1000);
 
-    // 日付が変わったら表示を更新
+    // 1分ごとに日付・おみくじ・キャラクター案内を確認
     setInterval(function() {
       updateDate();
       showOmikuji();
+      updateIntroForToday();
     }, 60000);
+
   </script>
 
 </body>
