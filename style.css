@@ -134,5 +134,21 @@ body {
   .countdown-display {
     font-size: 12px;
   }
+
+/* イベントカウントダウン */
+.countdown-display {
+  display: inline-block;
+  margin: 12px auto 18px;
+  padding: 10px 18px;
+
+  color: #ffffff;
+  background: #a65e35;
+
+  border-radius: 25px;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.5;
+}
   
 }
