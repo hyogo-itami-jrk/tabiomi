@@ -186,7 +186,7 @@
       const today = getJapanDate();
       const todayKey = getTodayKey();
 
-      const shownDate = localStorage.getItem("introShownDate");
+const testMode = new URLSearchParams(window.location.search).get("testintro") === "1";
 
       // 今日すでにタップしていれば案内を表示しない
       if (shownDate === todayKey) {
