@@ -1,24 +1,156 @@
 
 /* ==========================
+   基本設定
+   ========================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #faf5e8;
+  color: #70452d;
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    "Noto Serif JP",
+    serif;
+}
+
+/* ==========================
+   ページ全体
+   ========================== */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==========================
+   ヘッダー・タイトル
+   ========================== */
+
+.site-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.site-title {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #70452d;
+}
+
+.site-subtitle {
+  margin-top: 5px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #8b6748;
+}
+
+/* ==========================
+   カウントダウン
+   ========================== */
+
+.countdown-display {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 20px;
+  border-radius: 30px;
+  background-color: #8b6748;
+  color: #fffaf0;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ==========================
+   おみくじ画像エリア
+   ========================== */
+
+.omikuji-area {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.omikuji-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+/* ==========================
+   日付表示
+   ========================== */
+
+.date-display {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  z-index: 2;
+  color: #70452d;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: right;
+}
+
+/* ==========================
+   エラーメッセージ
+   ========================== */
+
+.error-message {
+  margin-top: 15px;
+  color: #b33a2b;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ==========================
+   フッター・注意書き
+   ========================== */
+
+.site-footer {
+  width: 100%;
+  max-width: 650px;
+  margin-top: auto;
+  padding-top: 35px;
+  color: #987d63;
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* ==========================
    コウノトリの案内画面
    ========================== */
 
-/* 画面全体を覆う案内画面 */
 .intro-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 99999;
 
   display: none;
   justify-content: center;
   align-items: center;
 
-  background: rgba(250, 245, 232, 0.82);
-
+  background: #faf5e8;
   cursor: pointer;
 }
 
-/* キャラクターと文字 */
 .intro-content {
   display: flex;
   flex-direction: column;
@@ -29,16 +161,16 @@
   padding: 20px;
 }
 
-/* コウノトリの画像 */
 .character-image {
   display: block;
-  width: 200px;
-  max-width: 65vw;
+  width: 320px;
+  max-width: 80vw;
   height: auto;
   object-fit: contain;
 }
 
-/* コウノトリの動き */
+/* コウノトリのふわふわした動き */
+
 .character-image.character-animation {
   animation: characterMove 0.5s ease-in-out 3;
 }
@@ -53,42 +185,68 @@
   }
 }
 
-/* タップしてね！ */
+/* タップメッセージ */
+
 .tap-message {
-  margin-top: 18px;
-  padding: 12px 22px;
+  margin-top: 25px;
+  padding: 16px 28px;
 
   color: #70452d;
-  background: rgba(255, 255, 255, 0.95);
+  background: #ffffff;
 
   border: 2px solid #c99b65;
   border-radius: 30px;
 
-  font-size: 20px;
+  font-size: 26px;
   font-weight: bold;
   text-align: center;
 
   opacity: 0;
   transform: translateY(8px);
 
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 
-/* 動きが終わったら文字を表示 */
 .tap-message.message-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* スマートフォン対応 */
+/* ==========================
+   スマートフォン対応
+   ========================== */
+
 @media (max-width: 480px) {
 
+  .page {
+    padding: 18px 12px;
+  }
+
+  .site-header {
+    margin-bottom: 20px;
+  }
+
   .site-title {
-    font-size: 26px;
+    font-size: 29px;
   }
 
   .site-subtitle {
-    font-size: 13px;
+    font-size: 15px;
+  }
+
+  .countdown-display {
+    font-size: 16px;
+    padding: 8px 14px;
+  }
+
+  .omikuji-area {
+    width: 100%;
+  }
+
+  .omikuji-image {
+    width: 100%;
   }
 
   .date-display {
@@ -96,21 +254,22 @@
     right: 10px;
     left: auto;
     width: auto;
-    text-align: right;
     font-size: 16px;
   }
 
-  .countdown-display {
-    font-size: 17px;
+  .site-footer {
+    font-size: 10px;
+    padding-top: 25px;
   }
 
   .character-image {
-    width: 260px;
-    max-width: 80vw;
+    width: 280px;
+    max-width: 82vw;
   }
 
   .tap-message {
-    font-size: 30px;
-    padding: 15px 31px;
+    margin-top: 22px;
+    font-size: 23px;
+    padding: 15px 22px;
   }
 }
