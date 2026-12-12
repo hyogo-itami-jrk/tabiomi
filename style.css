@@ -59,7 +59,6 @@ body {
 /* ==========================
    カウントダウン
    ========================== */
-
 .countdown-display {
   display: inline-block;
   margin-top: 16px;
@@ -67,10 +66,12 @@ body {
   border-radius: 30px;
   background-color: #8b6748;
   color: #fffaf0;
-  font-size: 19px;
+  font-size: 22px;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   font-weight: bold;
   text-align: center;
 }
+
 
 /* ==========================
    おみくじ画像エリア
